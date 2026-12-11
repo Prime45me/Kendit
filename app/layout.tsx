@@ -47,8 +47,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans bg-canvas text-text-primary min-h-screen">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <SeasonalExperience />
-          {children}
+          <SeasonalExperience>{children}</SeasonalExperience>
         </ThemeProvider>
       </body>
     </html>

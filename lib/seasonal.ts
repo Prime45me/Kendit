@@ -8,6 +8,7 @@ export interface SeasonalConfig {
   snowfall: boolean;
   fireworks: boolean;
   santaHat: boolean;
+  santaLoader: boolean;
 }
 
 export const seasonalConfig: SeasonalConfig = {
@@ -16,6 +17,7 @@ export const seasonalConfig: SeasonalConfig = {
   snowfall: true,
   fireworks: true,
   santaHat: true,
+  santaLoader: true,
 };
 
 export type SeasonalFeature = Exclude<keyof SeasonalConfig, "enabled">;
