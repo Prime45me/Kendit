@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import NextLink from "next/link";
 import { Container } from "./ui/Container";
 import TermsModal from "./ui/TermsModal";
+import { PageFireworks } from "./seasonal/PageFireworks";
+import { SeasonalLogo } from "./seasonal/SeasonalLogo";
 
 export const Footer: React.FC = () => {
   const [isTermsOpen, setIsTermsOpen] = useState(false);
+  const footerRef = useRef<HTMLElement | null>(null);
 
   const navLinks = [
     { label: "Work", href: "/work" },
@@ -21,8 +24,12 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="relative w-full overflow-hidden border-t border-white/[0.07] bg-canvas-subtle py-6 sm:py-8">
-      <Container width="wide">
+    <footer
+      ref={footerRef}
+      className="relative w-full overflow-hidden border-t border-white/[0.07] bg-canvas-subtle py-6 sm:py-8"
+    >
+      <PageFireworks targetRef={footerRef} />
+      <Container width="wide" className="relative z-30">
         <div className="border border-white/10 bg-white/[0.01] p-5 sm:p-8 lg:p-10">
         {/* Opening invitation */}
         <div className="grid gap-7 pb-8 sm:pb-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-10">
@@ -83,7 +90,11 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 gap-8 py-7 text-sm sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-8">
           <div className="lg:col-span-6">
             <p className="text-xl font-black uppercase tracking-[-0.04em] text-text-primary">
-              KENDITS<span className="text-gradient-kendits">.</span>
+              <SeasonalLogo>
+                <span>
+                  KENDITS<span className="text-gradient-kendits">.</span>
+                </span>
+              </SeasonalLogo>
             </p>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-text-secondary">
               Creative studio for film, visual direction, branding and visual storytelling.

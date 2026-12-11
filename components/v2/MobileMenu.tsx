@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import NextLink from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { mobileMenuVariants, menuItemVariants } from "@/lib/motion";
+import { SeasonalLogo } from "./seasonal/SeasonalLogo";
 import { Button } from "./ui/Button";
 
 export interface NavItem {
@@ -66,7 +67,11 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
               onClick={onClose}
               className="text-xl font-black tracking-tighter uppercase text-text-primary"
             >
-              KENDITS<span className="text-kendits-turquoise">.</span>
+              <SeasonalLogo>
+                <span>
+                  KENDITS<span className="text-kendits-turquoise">.</span>
+                </span>
+              </SeasonalLogo>
             </NextLink>
 
             <button

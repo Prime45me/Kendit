@@ -216,3 +216,24 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Seasonal Christmas Lights Twinkle */
+@keyframes christmas-twinkle {
+  0%, 100% {
+    opacity: 0.96;
+    filter: brightness(1.06);
+  }
+  45% {
+    opacity: 0.54;
+    filter: brightness(0.75);
+  }
+  70% {
+    opacity: 0.88;
+    filter: brightness(0.98);
+  }
+}
+
+.christmas-bulb-twinkle {
+  animation: christmas-twinkle 3.6s ease-in-out infinite;
+  will-change: opacity, filter;
+}

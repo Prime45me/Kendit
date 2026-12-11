@@ -60,7 +60,7 @@ export const BackgroundAtmosphere: React.FC<BackgroundAtmosphereProps> = ({
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10">{children}</div>
+      <div className="relative">{children}</div>
     </div>
   );
 };

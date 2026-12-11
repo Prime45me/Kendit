@@ -5,6 +5,8 @@ import NextLink from "next/link";
 import { Container } from "./ui/Container";
 import { Button } from "./ui/Button";
 import { MobileMenu, NavItem } from "./MobileMenu";
+import { ChristmasLights } from "./seasonal/ChristmasLights";
+import { SeasonalLogo } from "./seasonal/SeasonalLogo";
 import { cn } from "@/lib/utils";
 
 export interface NavbarProps {
@@ -50,14 +52,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           className
         )}
       >
-        <Container width="wide" className="flex items-center justify-between">
+        <ChristmasLights />
+        <Container width="wide" className="relative z-10 flex items-center justify-between">
           {/* Brand Wordmark (Temporary editorial treatment until official vector SVG is supplied) */}
           <NextLink
             href="/"
             aria-label="Kendits Creative Studios Homepage"
             className="group flex items-center gap-1 text-xl md:text-2xl font-black tracking-tighter uppercase text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kendits-turquoise rounded-sm"
           >
-            <span>KENDITS</span>
+            <SeasonalLogo>
+              <span>KENDITS</span>
+            </SeasonalLogo>
             <span className="w-1.5 h-1.5 rounded-full bg-kendits-turquoise group-hover:scale-125 transition-transform" />
           </NextLink>
 

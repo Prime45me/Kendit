@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "./provider";
+import { SeasonalExperience } from "@/components/v2/seasonal/SeasonalExperience";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -46,6 +47,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans bg-canvas text-text-primary min-h-screen">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+          <SeasonalExperience />
           {children}
         </ThemeProvider>
       </body>
